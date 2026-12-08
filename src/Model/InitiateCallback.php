@@ -72,6 +72,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => '\DateTime',
         'diversion' => '\Bandwidth\Model\Diversion',
         'stir_shaken' => '\Bandwidth\Model\StirShaken',
+        'identity' => 'string',
         'uui' => 'string',
         'sip_call_id' => 'string',
         'sip_headers' => 'array<string,string>'
@@ -95,6 +96,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => 'date-time',
         'diversion' => null,
         'stir_shaken' => null,
+        'identity' => null,
         'uui' => null,
         'sip_call_id' => null,
         'sip_headers' => null
@@ -118,6 +120,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => false,
         'diversion' => false,
         'stir_shaken' => false,
+        'identity' => true,
         'uui' => false,
         'sip_call_id' => false,
         'sip_headers' => false
@@ -211,6 +214,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => 'startTime',
         'diversion' => 'diversion',
         'stir_shaken' => 'stirShaken',
+        'identity' => 'identity',
         'uui' => 'uui',
         'sip_call_id' => 'sipCallId',
         'sip_headers' => 'sipHeaders'
@@ -234,6 +238,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => 'setStartTime',
         'diversion' => 'setDiversion',
         'stir_shaken' => 'setStirShaken',
+        'identity' => 'setIdentity',
         'uui' => 'setUui',
         'sip_call_id' => 'setSipCallId',
         'sip_headers' => 'setSipHeaders'
@@ -257,6 +262,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         'start_time' => 'getStartTime',
         'diversion' => 'getDiversion',
         'stir_shaken' => 'getStirShaken',
+        'identity' => 'getIdentity',
         'uui' => 'getUui',
         'sip_call_id' => 'getSipCallId',
         'sip_headers' => 'getSipHeaders'
@@ -321,6 +327,7 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('start_time', $data ?? [], null);
         $this->setIfExists('diversion', $data ?? [], null);
         $this->setIfExists('stir_shaken', $data ?? [], null);
+        $this->setIfExists('identity', $data ?? [], null);
         $this->setIfExists('uui', $data ?? [], null);
         $this->setIfExists('sip_call_id', $data ?? [], null);
         $this->setIfExists('sip_headers', $data ?? [], null);
@@ -687,6 +694,40 @@ class InitiateCallback implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable stir_shaken cannot be null');
         }
         $this->container['stir_shaken'] = $stir_shaken;
+
+        return $this;
+    }
+
+    /**
+     * Gets identity
+     *
+     * @return string|null
+     */
+    public function getIdentity(): ?string
+    {
+        return $this->container['identity'];
+    }
+
+    /**
+     * Sets identity
+     *
+     * @param string|null $identity The STIR/SHAKEN `Identity` header value for the inbound call, including its `info`, `alg` and `ppt` parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one `Identity` header, only the first is included.
+     *
+     * @return $this
+     */
+    public function setIdentity(?string $identity): static
+    {
+        if (is_null($identity)) {
+            array_push($this->openAPINullablesSetToNull, 'identity');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('identity', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['identity'] = $identity;
 
         return $this;
     }
