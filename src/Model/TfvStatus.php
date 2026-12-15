@@ -64,8 +64,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => 'string',
         'decline_reason_description' => 'string',
         'denial_status_code' => 'int',
+        'rejection_code' => 'string',
         'additional_denial_reasons' => '\Bandwidth\Model\AdditionalDenialReason[]',
         'resubmit_allowed' => 'bool',
+        'decision_source' => '\Bandwidth\Model\DecisionSource',
+        'verification_status' => '\Bandwidth\Model\VerificationStatus',
+        'submission_status' => '\Bandwidth\Model\SubmissionStatus',
         'created_date_time' => '\DateTime',
         'modified_date_time' => '\DateTime',
         'submission' => '\Bandwidth\Model\TfvSubmissionInfo',
@@ -85,8 +89,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => null,
         'decline_reason_description' => null,
         'denial_status_code' => null,
+        'rejection_code' => null,
         'additional_denial_reasons' => null,
         'resubmit_allowed' => null,
+        'decision_source' => null,
+        'verification_status' => null,
+        'submission_status' => null,
         'created_date_time' => 'date-time',
         'modified_date_time' => 'date-time',
         'submission' => null,
@@ -106,8 +114,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => false,
         'decline_reason_description' => false,
         'denial_status_code' => true,
+        'rejection_code' => true,
         'additional_denial_reasons' => true,
         'resubmit_allowed' => false,
+        'decision_source' => true,
+        'verification_status' => true,
+        'submission_status' => true,
         'created_date_time' => false,
         'modified_date_time' => false,
         'submission' => false,
@@ -197,8 +209,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => 'internalTicketNumber',
         'decline_reason_description' => 'declineReasonDescription',
         'denial_status_code' => 'denialStatusCode',
+        'rejection_code' => 'rejectionCode',
         'additional_denial_reasons' => 'additionalDenialReasons',
         'resubmit_allowed' => 'resubmitAllowed',
+        'decision_source' => 'decisionSource',
+        'verification_status' => 'verificationStatus',
+        'submission_status' => 'submissionStatus',
         'created_date_time' => 'createdDateTime',
         'modified_date_time' => 'modifiedDateTime',
         'submission' => 'submission',
@@ -218,8 +234,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => 'setInternalTicketNumber',
         'decline_reason_description' => 'setDeclineReasonDescription',
         'denial_status_code' => 'setDenialStatusCode',
+        'rejection_code' => 'setRejectionCode',
         'additional_denial_reasons' => 'setAdditionalDenialReasons',
         'resubmit_allowed' => 'setResubmitAllowed',
+        'decision_source' => 'setDecisionSource',
+        'verification_status' => 'setVerificationStatus',
+        'submission_status' => 'setSubmissionStatus',
         'created_date_time' => 'setCreatedDateTime',
         'modified_date_time' => 'setModifiedDateTime',
         'submission' => 'setSubmission',
@@ -239,8 +259,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         'internal_ticket_number' => 'getInternalTicketNumber',
         'decline_reason_description' => 'getDeclineReasonDescription',
         'denial_status_code' => 'getDenialStatusCode',
+        'rejection_code' => 'getRejectionCode',
         'additional_denial_reasons' => 'getAdditionalDenialReasons',
         'resubmit_allowed' => 'getResubmitAllowed',
+        'decision_source' => 'getDecisionSource',
+        'verification_status' => 'getVerificationStatus',
+        'submission_status' => 'getSubmissionStatus',
         'created_date_time' => 'getCreatedDateTime',
         'modified_date_time' => 'getModifiedDateTime',
         'submission' => 'getSubmission',
@@ -301,8 +325,12 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('internal_ticket_number', $data ?? [], null);
         $this->setIfExists('decline_reason_description', $data ?? [], null);
         $this->setIfExists('denial_status_code', $data ?? [], null);
+        $this->setIfExists('rejection_code', $data ?? [], null);
         $this->setIfExists('additional_denial_reasons', $data ?? [], null);
         $this->setIfExists('resubmit_allowed', $data ?? [], null);
+        $this->setIfExists('decision_source', $data ?? [], null);
+        $this->setIfExists('verification_status', $data ?? [], null);
+        $this->setIfExists('submission_status', $data ?? [], null);
         $this->setIfExists('created_date_time', $data ?? [], null);
         $this->setIfExists('modified_date_time', $data ?? [], null);
         $this->setIfExists('submission', $data ?? [], null);
@@ -521,6 +549,40 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     /**
+     * Gets rejection_code
+     *
+     * @return string|null
+     */
+    public function getRejectionCode(): ?string
+    {
+        return $this->container['rejection_code'];
+    }
+
+    /**
+     * Sets rejection_code
+     *
+     * @param string|null $rejection_code Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+     *
+     * @return $this
+     */
+    public function setRejectionCode(?string $rejection_code): static
+    {
+        if (is_null($rejection_code)) {
+            array_push($this->openAPINullablesSetToNull, 'rejection_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rejection_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rejection_code'] = $rejection_code;
+
+        return $this;
+    }
+
+    /**
      * Gets additional_denial_reasons
      *
      * @return \Bandwidth\Model\AdditionalDenialReason[]|null
@@ -577,6 +639,108 @@ class TfvStatus implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable resubmit_allowed cannot be null');
         }
         $this->container['resubmit_allowed'] = $resubmit_allowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets decision_source
+     *
+     * @return \Bandwidth\Model\DecisionSource|null
+     */
+    public function getDecisionSource(): ?\Bandwidth\Model\DecisionSource
+    {
+        return $this->container['decision_source'];
+    }
+
+    /**
+     * Sets decision_source
+     *
+     * @param \Bandwidth\Model\DecisionSource|null $decision_source decision_source
+     *
+     * @return $this
+     */
+    public function setDecisionSource(?\Bandwidth\Model\DecisionSource $decision_source): static
+    {
+        if (is_null($decision_source)) {
+            array_push($this->openAPINullablesSetToNull, 'decision_source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('decision_source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['decision_source'] = $decision_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_status
+     *
+     * @return \Bandwidth\Model\VerificationStatus|null
+     */
+    public function getVerificationStatus(): ?\Bandwidth\Model\VerificationStatus
+    {
+        return $this->container['verification_status'];
+    }
+
+    /**
+     * Sets verification_status
+     *
+     * @param \Bandwidth\Model\VerificationStatus|null $verification_status verification_status
+     *
+     * @return $this
+     */
+    public function setVerificationStatus(?\Bandwidth\Model\VerificationStatus $verification_status): static
+    {
+        if (is_null($verification_status)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_status'] = $verification_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets submission_status
+     *
+     * @return \Bandwidth\Model\SubmissionStatus|null
+     */
+    public function getSubmissionStatus(): ?\Bandwidth\Model\SubmissionStatus
+    {
+        return $this->container['submission_status'];
+    }
+
+    /**
+     * Sets submission_status
+     *
+     * @param \Bandwidth\Model\SubmissionStatus|null $submission_status submission_status
+     *
+     * @return $this
+     */
+    public function setSubmissionStatus(?\Bandwidth\Model\SubmissionStatus $submission_status): static
+    {
+        if (is_null($submission_status)) {
+            array_push($this->openAPINullablesSetToNull, 'submission_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('submission_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['submission_status'] = $submission_status;
 
         return $this;
     }

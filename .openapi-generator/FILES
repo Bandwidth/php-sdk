@@ -69,6 +69,7 @@ docs/Model/CreateSyncLookupResponse.md
 docs/Model/CreateSyncLookupResponseData.md
 docs/Model/CreateWebRtcConnectionRequest.md
 docs/Model/DeactivationEventEnum.md
+docs/Model/DecisionSource.md
 docs/Model/Device.md
 docs/Model/DeviceStatusEnum.md
 docs/Model/DisconnectCallback.md
@@ -185,6 +186,7 @@ docs/Model/StatusCallback.md
 docs/Model/StatusCallbackMessage.md
 docs/Model/StatusCallbackTypeEnum.md
 docs/Model/StirShaken.md
+docs/Model/SubmissionStatus.md
 docs/Model/SyncLookupRequest.md
 docs/Model/TelephoneNumber.md
 docs/Model/TfvBasicAuthentication.md
@@ -207,6 +209,7 @@ docs/Model/UpdateConference.md
 docs/Model/UpdateConferenceMember.md
 docs/Model/VerificationDenialWebhook.md
 docs/Model/VerificationRequest.md
+docs/Model/VerificationStatus.md
 docs/Model/VerificationUpdateRequest.md
 docs/Model/VerificationWebhook.md
 docs/Model/VerifyCodeRequest.md
@@ -291,6 +294,7 @@ src/Model/CreateSyncLookupResponse.php
 src/Model/CreateSyncLookupResponseData.php
 src/Model/CreateWebRtcConnectionRequest.php
 src/Model/DeactivationEventEnum.php
+src/Model/DecisionSource.php
 src/Model/Device.php
 src/Model/DeviceStatusEnum.php
 src/Model/DisconnectCallback.php
@@ -409,6 +413,7 @@ src/Model/StatusCallback.php
 src/Model/StatusCallbackMessage.php
 src/Model/StatusCallbackTypeEnum.php
 src/Model/StirShaken.php
+src/Model/SubmissionStatus.php
 src/Model/SyncLookupRequest.php
 src/Model/TelephoneNumber.php
 src/Model/TfvBasicAuthentication.php
@@ -431,6 +436,7 @@ src/Model/UpdateConference.php
 src/Model/UpdateConferenceMember.php
 src/Model/VerificationDenialWebhook.php
 src/Model/VerificationRequest.php
+src/Model/VerificationStatus.php
 src/Model/VerificationUpdateRequest.php
 src/Model/VerificationWebhook.php
 src/Model/VerifyCodeRequest.php

@@ -61,7 +61,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $openAPITypes = [
         'status_code' => 'int',
         'reason' => 'string',
-        'resubmit_allowed' => 'bool'
+        'resubmit_allowed' => 'bool',
+        'rejection_code' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $openAPIFormats = [
         'status_code' => null,
         'reason' => null,
-        'resubmit_allowed' => null
+        'resubmit_allowed' => null,
+        'rejection_code' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $openAPINullables = [
         'status_code' => false,
         'reason' => false,
-        'resubmit_allowed' => false
+        'resubmit_allowed' => false,
+        'rejection_code' => true
     ];
 
     /**
@@ -164,7 +167,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $attributeMap = [
         'status_code' => 'statusCode',
         'reason' => 'reason',
-        'resubmit_allowed' => 'resubmitAllowed'
+        'resubmit_allowed' => 'resubmitAllowed',
+        'rejection_code' => 'rejectionCode'
     ];
 
     /**
@@ -175,7 +179,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $setters = [
         'status_code' => 'setStatusCode',
         'reason' => 'setReason',
-        'resubmit_allowed' => 'setResubmitAllowed'
+        'resubmit_allowed' => 'setResubmitAllowed',
+        'rejection_code' => 'setRejectionCode'
     ];
 
     /**
@@ -186,7 +191,8 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
     protected static array $getters = [
         'status_code' => 'getStatusCode',
         'reason' => 'getReason',
-        'resubmit_allowed' => 'getResubmitAllowed'
+        'resubmit_allowed' => 'getResubmitAllowed',
+        'rejection_code' => 'getRejectionCode'
     ];
 
     /**
@@ -239,6 +245,7 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
         $this->setIfExists('status_code', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('resubmit_allowed', $data ?? [], null);
+        $this->setIfExists('rejection_code', $data ?? [], null);
     }
 
     /**
@@ -364,6 +371,40 @@ class AdditionalDenialReason implements ModelInterface, ArrayAccess, JsonSeriali
             throw new InvalidArgumentException('non-nullable resubmit_allowed cannot be null');
         }
         $this->container['resubmit_allowed'] = $resubmit_allowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets rejection_code
+     *
+     * @return string|null
+     */
+    public function getRejectionCode(): ?string
+    {
+        return $this->container['rejection_code'];
+    }
+
+    /**
+     * Sets rejection_code
+     *
+     * @param string|null $rejection_code Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+     *
+     * @return $this
+     */
+    public function setRejectionCode(?string $rejection_code): static
+    {
+        if (is_null($rejection_code)) {
+            array_push($this->openAPINullablesSetToNull, 'rejection_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rejection_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rejection_code'] = $rejection_code;
 
         return $this;
     }
