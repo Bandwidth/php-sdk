@@ -65,6 +65,7 @@ class InitiateCallbackTest extends TestCase
             'start_time' => new \DateTime('2024-01-01T00:00:00+00:00'),
             'diversion' => new Diversion([]),
             'stir_shaken' => new StirShaken([]),
+            'identity' => 'test_string',
             'uui' => 'test_string',
             'sip_call_id' => 'test_string',
             'sip_headers' => ['x-test-header' => 'test_string']
@@ -183,6 +184,15 @@ class InitiateCallbackTest extends TestCase
     public function testPropertyStirShaken()
     {
         $this->assertInstanceOf(StirShaken::class, self::$instance->getStirShaken());
+    }
+
+    /**
+     * Test attribute "identity"
+     */
+    public function testPropertyIdentity()
+    {
+        $this->assertIsString(self::$instance->getIdentity());
+        $this->assertEquals('test_string', self::$instance->getIdentity());
     }
 
     /**
