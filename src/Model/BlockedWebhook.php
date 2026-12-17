@@ -62,9 +62,9 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
         'account_id' => 'string',
         'phone_number' => 'string',
         'status' => '\Bandwidth\Model\TfvCallbackStatusEnum',
-        'decision_source' => '\Bandwidth\Model\DecisionSource',
-        'verification_status' => '\Bandwidth\Model\VerificationStatus',
-        'submission_status' => '\Bandwidth\Model\SubmissionStatus',
+        'decision_source' => '\Bandwidth\Model\DecisionSourceEnum',
+        'verification_status' => '\Bandwidth\Model\VerificationStatusEnum',
+        'submission_status' => '\Bandwidth\Model\SubmissionStatusEnum',
         'internal_ticket_number' => 'string',
         'blocked' => 'bool',
         'blocked_reason' => 'string'
@@ -426,9 +426,9 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets decision_source
      *
-     * @return \Bandwidth\Model\DecisionSource|null
+     * @return \Bandwidth\Model\DecisionSourceEnum|null
      */
-    public function getDecisionSource(): ?\Bandwidth\Model\DecisionSource
+    public function getDecisionSource(): ?\Bandwidth\Model\DecisionSourceEnum
     {
         return $this->container['decision_source'];
     }
@@ -436,11 +436,11 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets decision_source
      *
-     * @param \Bandwidth\Model\DecisionSource|null $decision_source decision_source
+     * @param \Bandwidth\Model\DecisionSourceEnum|null $decision_source decision_source
      *
      * @return $this
      */
-    public function setDecisionSource(?\Bandwidth\Model\DecisionSource $decision_source): static
+    public function setDecisionSource(?\Bandwidth\Model\DecisionSourceEnum $decision_source): static
     {
         if (is_null($decision_source)) {
             array_push($this->openAPINullablesSetToNull, 'decision_source');
@@ -460,9 +460,9 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets verification_status
      *
-     * @return \Bandwidth\Model\VerificationStatus|null
+     * @return \Bandwidth\Model\VerificationStatusEnum|null
      */
-    public function getVerificationStatus(): ?\Bandwidth\Model\VerificationStatus
+    public function getVerificationStatus(): ?\Bandwidth\Model\VerificationStatusEnum
     {
         return $this->container['verification_status'];
     }
@@ -470,11 +470,11 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets verification_status
      *
-     * @param \Bandwidth\Model\VerificationStatus|null $verification_status verification_status
+     * @param \Bandwidth\Model\VerificationStatusEnum|null $verification_status verification_status
      *
      * @return $this
      */
-    public function setVerificationStatus(?\Bandwidth\Model\VerificationStatus $verification_status): static
+    public function setVerificationStatus(?\Bandwidth\Model\VerificationStatusEnum $verification_status): static
     {
         if (is_null($verification_status)) {
             array_push($this->openAPINullablesSetToNull, 'verification_status');
@@ -494,9 +494,9 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets submission_status
      *
-     * @return \Bandwidth\Model\SubmissionStatus|null
+     * @return \Bandwidth\Model\SubmissionStatusEnum|null
      */
-    public function getSubmissionStatus(): ?\Bandwidth\Model\SubmissionStatus
+    public function getSubmissionStatus(): ?\Bandwidth\Model\SubmissionStatusEnum
     {
         return $this->container['submission_status'];
     }
@@ -504,11 +504,11 @@ class BlockedWebhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets submission_status
      *
-     * @param \Bandwidth\Model\SubmissionStatus|null $submission_status submission_status
+     * @param \Bandwidth\Model\SubmissionStatusEnum|null $submission_status submission_status
      *
      * @return $this
      */
-    public function setSubmissionStatus(?\Bandwidth\Model\SubmissionStatus $submission_status): static
+    public function setSubmissionStatus(?\Bandwidth\Model\SubmissionStatusEnum $submission_status): static
     {
         if (is_null($submission_status)) {
             array_push($this->openAPINullablesSetToNull, 'submission_status');

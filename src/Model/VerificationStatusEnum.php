@@ -1,6 +1,6 @@
 <?php
 /**
- * VerificationStatus
+ * VerificationStatusEnum
  *
  * PHP version 8.1
  *
@@ -29,14 +29,14 @@
 namespace Bandwidth\Model;
 
 /**
- * VerificationStatus Class Doc Comment
+ * VerificationStatusEnum Class Doc Comment
  *
  * @description The verification status of the toll-free number itself, separate from the status of its most recent submission (see &#x60;submissionStatus&#x60;).  - &#x60;VERIFIED&#x60;: The toll-free number is verified. A number becomes &#x60;VERIFIED&#x60; when Bandwidth&#39;s third-party verification partner approves a submission. - &#x60;UNVERIFIED&#x60;: The toll-free number is not verified. A number becomes &#x60;UNVERIFIED&#x60; when the partner rejects a submission that does not qualify for resubmission (&#x60;resubmitAllowed&#x60; is &#x60;false&#x60;), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (&#x60;blocked&#x60; is &#x60;true&#x60;).  Nothing else changes this field. For example, a verified number with a new submission in progress has &#x60;verificationStatus&#x60; &#x60;VERIFIED&#x60; and &#x60;submissionStatus&#x60; &#x60;PENDING&#x60;. A verified number whose new submission was rejected has &#x60;VERIFIED&#x60; and &#x60;REJECTED&#x60; if the rejection came from Bandwidth&#39;s review, or while the submission still qualifies for resubmission.  The existing &#x60;status&#x60; field is unchanged and is still returned.  This field is &#x60;null&#x60; or omitted if it has no value.  **This field will be present starting February 2, 2027.**
  * @package  Bandwidth
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-enum VerificationStatus: string
+enum VerificationStatusEnum: string
 {
     case VERIFIED = 'VERIFIED';
 

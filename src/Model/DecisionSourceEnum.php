@@ -1,6 +1,6 @@
 <?php
 /**
- * DecisionSource
+ * DecisionSourceEnum
  *
  * PHP version 8.1
  *
@@ -29,14 +29,14 @@
 namespace Bandwidth\Model;
 
 /**
- * DecisionSource Class Doc Comment
+ * DecisionSourceEnum Class Doc Comment
  *
  * @description Who made the verification decision for the toll-free number.  - &#x60;BANDWIDTH&#x60;: Bandwidth made the decision. - &#x60;PARTNER&#x60;: Bandwidth&#39;s third-party verification partner made the decision.  This field is &#x60;null&#x60; or omitted if no decision has been made.  **This field will be present starting February 2, 2027.**
  * @package  Bandwidth
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-enum DecisionSource: string
+enum DecisionSourceEnum: string
 {
     case BANDWIDTH = 'BANDWIDTH';
 

@@ -1,4 +1,4 @@
-# SubmissionStatus
+# VerificationStatusEnum
 
 ## Properties
 
