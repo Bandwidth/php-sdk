@@ -29,9 +29,12 @@
 namespace Bandwidth\Test\Unit\Model;
 
 use Bandwidth\Model\AdditionalDenialReason;
+use Bandwidth\Model\DecisionSourceEnum;
+use Bandwidth\Model\SubmissionStatusEnum;
 use Bandwidth\Model\TfvStatus;
 use Bandwidth\Model\TfvStatusEnum;
 use Bandwidth\Model\TfvSubmissionInfo;
+use Bandwidth\Model\VerificationStatusEnum;
 
 use PHPUnit\Framework\TestCase;
 
@@ -58,8 +61,12 @@ class TfvStatusTest extends TestCase
             'internal_ticket_number' => 'test_string',
             'decline_reason_description' => 'test_string',
             'denial_status_code' => 1,
+            'rejection_code' => 'test_string',
             'additional_denial_reasons' => [new AdditionalDenialReason([])],
             'resubmit_allowed' => true,
+            'decision_source' => DecisionSourceEnum::BANDWIDTH,
+            'verification_status' => VerificationStatusEnum::VERIFIED,
+            'submission_status' => SubmissionStatusEnum::PENDING,
             'created_date_time' => new \DateTime('2024-01-01T00:00:00+00:00'),
             'modified_date_time' => new \DateTime('2024-01-01T00:00:00+00:00'),
             'submission' => new TfvSubmissionInfo([]),
@@ -123,6 +130,15 @@ class TfvStatusTest extends TestCase
     }
 
     /**
+     * Test attribute "rejection_code"
+     */
+    public function testPropertyRejectionCode()
+    {
+        $this->assertIsString(self::$instance->getRejectionCode());
+        $this->assertEquals('test_string', self::$instance->getRejectionCode());
+    }
+
+    /**
      * Test attribute "additional_denial_reasons"
      */
     public function testPropertyAdditionalDenialReasons()
@@ -138,6 +154,33 @@ class TfvStatusTest extends TestCase
     {
         $this->assertIsBool(self::$instance->getResubmitAllowed());
         $this->assertTrue(self::$instance->getResubmitAllowed());
+    }
+
+    /**
+     * Test attribute "decision_source"
+     */
+    public function testPropertyDecisionSource()
+    {
+        $this->assertInstanceOf(DecisionSourceEnum::class, self::$instance->getDecisionSource());
+        $this->assertSame(DecisionSourceEnum::BANDWIDTH, self::$instance->getDecisionSource());
+    }
+
+    /**
+     * Test attribute "verification_status"
+     */
+    public function testPropertyVerificationStatus()
+    {
+        $this->assertInstanceOf(VerificationStatusEnum::class, self::$instance->getVerificationStatus());
+        $this->assertSame(VerificationStatusEnum::VERIFIED, self::$instance->getVerificationStatus());
+    }
+
+    /**
+     * Test attribute "submission_status"
+     */
+    public function testPropertySubmissionStatus()
+    {
+        $this->assertInstanceOf(SubmissionStatusEnum::class, self::$instance->getSubmissionStatus());
+        $this->assertSame(SubmissionStatusEnum::PENDING, self::$instance->getSubmissionStatus());
     }
 
     /**

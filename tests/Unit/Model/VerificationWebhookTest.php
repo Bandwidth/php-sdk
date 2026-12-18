@@ -28,7 +28,10 @@
 
 namespace Bandwidth\Test\Unit\Model;
 
+use Bandwidth\Model\DecisionSourceEnum;
+use Bandwidth\Model\SubmissionStatusEnum;
 use Bandwidth\Model\TfvCallbackStatusEnum;
+use Bandwidth\Model\VerificationStatusEnum;
 use Bandwidth\Model\VerificationWebhook;
 
 use PHPUnit\Framework\TestCase;
@@ -54,6 +57,9 @@ class VerificationWebhookTest extends TestCase
             'account_id' => 'test_string',
             'phone_number' => 'test_string',
             'status' => TfvCallbackStatusEnum::VERIFIED,
+            'decision_source' => DecisionSourceEnum::BANDWIDTH,
+            'verification_status' => VerificationStatusEnum::VERIFIED,
+            'submission_status' => SubmissionStatusEnum::PENDING,
             'internal_ticket_number' => 'test_string'
         ]);
     }
@@ -91,6 +97,33 @@ class VerificationWebhookTest extends TestCase
     {
         $this->assertInstanceOf(TfvCallbackStatusEnum::class, self::$instance->getStatus());
         $this->assertSame(TfvCallbackStatusEnum::VERIFIED, self::$instance->getStatus());
+    }
+
+    /**
+     * Test attribute "decision_source"
+     */
+    public function testPropertyDecisionSource()
+    {
+        $this->assertInstanceOf(DecisionSourceEnum::class, self::$instance->getDecisionSource());
+        $this->assertSame(DecisionSourceEnum::BANDWIDTH, self::$instance->getDecisionSource());
+    }
+
+    /**
+     * Test attribute "verification_status"
+     */
+    public function testPropertyVerificationStatus()
+    {
+        $this->assertInstanceOf(VerificationStatusEnum::class, self::$instance->getVerificationStatus());
+        $this->assertSame(VerificationStatusEnum::VERIFIED, self::$instance->getVerificationStatus());
+    }
+
+    /**
+     * Test attribute "submission_status"
+     */
+    public function testPropertySubmissionStatus()
+    {
+        $this->assertInstanceOf(SubmissionStatusEnum::class, self::$instance->getSubmissionStatus());
+        $this->assertSame(SubmissionStatusEnum::PENDING, self::$instance->getSubmissionStatus());
     }
 
     /**

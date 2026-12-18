@@ -62,6 +62,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => 'string',
         'phone_number' => 'string',
         'status' => '\Bandwidth\Model\TfvCallbackStatusEnum',
+        'decision_source' => '\Bandwidth\Model\DecisionSourceEnum',
+        'verification_status' => '\Bandwidth\Model\VerificationStatusEnum',
+        'submission_status' => '\Bandwidth\Model\SubmissionStatusEnum',
         'internal_ticket_number' => 'string'
     ];
 
@@ -74,6 +77,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => null,
         'phone_number' => null,
         'status' => null,
+        'decision_source' => null,
+        'verification_status' => null,
+        'submission_status' => null,
         'internal_ticket_number' => null
     ];
 
@@ -86,6 +92,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => false,
         'phone_number' => false,
         'status' => false,
+        'decision_source' => true,
+        'verification_status' => true,
+        'submission_status' => true,
         'internal_ticket_number' => false
     ];
 
@@ -168,6 +177,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => 'accountId',
         'phone_number' => 'phoneNumber',
         'status' => 'status',
+        'decision_source' => 'decisionSource',
+        'verification_status' => 'verificationStatus',
+        'submission_status' => 'submissionStatus',
         'internal_ticket_number' => 'internalTicketNumber'
     ];
 
@@ -180,6 +192,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => 'setAccountId',
         'phone_number' => 'setPhoneNumber',
         'status' => 'setStatus',
+        'decision_source' => 'setDecisionSource',
+        'verification_status' => 'setVerificationStatus',
+        'submission_status' => 'setSubmissionStatus',
         'internal_ticket_number' => 'setInternalTicketNumber'
     ];
 
@@ -192,6 +207,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         'account_id' => 'getAccountId',
         'phone_number' => 'getPhoneNumber',
         'status' => 'getStatus',
+        'decision_source' => 'getDecisionSource',
+        'verification_status' => 'getVerificationStatus',
+        'submission_status' => 'getSubmissionStatus',
         'internal_ticket_number' => 'getInternalTicketNumber'
     ];
 
@@ -245,6 +263,9 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('account_id', $data ?? [], null);
         $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('decision_source', $data ?? [], null);
+        $this->setIfExists('verification_status', $data ?? [], null);
+        $this->setIfExists('submission_status', $data ?? [], null);
         $this->setIfExists('internal_ticket_number', $data ?? [], null);
     }
 
@@ -384,6 +405,108 @@ class VerificationWebhook implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets decision_source
+     *
+     * @return \Bandwidth\Model\DecisionSourceEnum|null
+     */
+    public function getDecisionSource(): ?\Bandwidth\Model\DecisionSourceEnum
+    {
+        return $this->container['decision_source'];
+    }
+
+    /**
+     * Sets decision_source
+     *
+     * @param \Bandwidth\Model\DecisionSourceEnum|null $decision_source decision_source
+     *
+     * @return $this
+     */
+    public function setDecisionSource(?\Bandwidth\Model\DecisionSourceEnum $decision_source): static
+    {
+        if (is_null($decision_source)) {
+            array_push($this->openAPINullablesSetToNull, 'decision_source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('decision_source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['decision_source'] = $decision_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_status
+     *
+     * @return \Bandwidth\Model\VerificationStatusEnum|null
+     */
+    public function getVerificationStatus(): ?\Bandwidth\Model\VerificationStatusEnum
+    {
+        return $this->container['verification_status'];
+    }
+
+    /**
+     * Sets verification_status
+     *
+     * @param \Bandwidth\Model\VerificationStatusEnum|null $verification_status verification_status
+     *
+     * @return $this
+     */
+    public function setVerificationStatus(?\Bandwidth\Model\VerificationStatusEnum $verification_status): static
+    {
+        if (is_null($verification_status)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_status'] = $verification_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets submission_status
+     *
+     * @return \Bandwidth\Model\SubmissionStatusEnum|null
+     */
+    public function getSubmissionStatus(): ?\Bandwidth\Model\SubmissionStatusEnum
+    {
+        return $this->container['submission_status'];
+    }
+
+    /**
+     * Sets submission_status
+     *
+     * @param \Bandwidth\Model\SubmissionStatusEnum|null $submission_status submission_status
+     *
+     * @return $this
+     */
+    public function setSubmissionStatus(?\Bandwidth\Model\SubmissionStatusEnum $submission_status): static
+    {
+        if (is_null($submission_status)) {
+            array_push($this->openAPINullablesSetToNull, 'submission_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('submission_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['submission_status'] = $submission_status;
 
         return $this;
     }

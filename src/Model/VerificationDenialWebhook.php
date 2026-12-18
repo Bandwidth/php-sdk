@@ -63,10 +63,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => '\Bandwidth\Model\AdditionalDenialReason[]',
         'decline_reason_description' => 'string',
         'denial_status_code' => 'int',
+        'rejection_code' => 'string',
         'internal_ticket_number' => 'string',
         'phone_number' => 'string',
         'resubmit_allowed' => 'bool',
         'status' => 'string',
+        'decision_source' => '\Bandwidth\Model\DecisionSourceEnum',
+        'verification_status' => '\Bandwidth\Model\VerificationStatusEnum',
+        'submission_status' => '\Bandwidth\Model\SubmissionStatusEnum',
         'blocked' => 'bool',
         'blocked_reason' => 'string'
     ];
@@ -81,10 +85,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => null,
         'decline_reason_description' => null,
         'denial_status_code' => null,
+        'rejection_code' => null,
         'internal_ticket_number' => null,
         'phone_number' => null,
         'resubmit_allowed' => null,
         'status' => null,
+        'decision_source' => null,
+        'verification_status' => null,
+        'submission_status' => null,
         'blocked' => null,
         'blocked_reason' => null
     ];
@@ -99,10 +107,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => false,
         'decline_reason_description' => false,
         'denial_status_code' => false,
+        'rejection_code' => true,
         'internal_ticket_number' => false,
         'phone_number' => false,
         'resubmit_allowed' => false,
         'status' => false,
+        'decision_source' => true,
+        'verification_status' => true,
+        'submission_status' => true,
         'blocked' => false,
         'blocked_reason' => false
     ];
@@ -187,10 +199,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => 'additionalDenialReasons',
         'decline_reason_description' => 'declineReasonDescription',
         'denial_status_code' => 'denialStatusCode',
+        'rejection_code' => 'rejectionCode',
         'internal_ticket_number' => 'internalTicketNumber',
         'phone_number' => 'phoneNumber',
         'resubmit_allowed' => 'resubmitAllowed',
         'status' => 'status',
+        'decision_source' => 'decisionSource',
+        'verification_status' => 'verificationStatus',
+        'submission_status' => 'submissionStatus',
         'blocked' => 'blocked',
         'blocked_reason' => 'blockedReason'
     ];
@@ -205,10 +221,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => 'setAdditionalDenialReasons',
         'decline_reason_description' => 'setDeclineReasonDescription',
         'denial_status_code' => 'setDenialStatusCode',
+        'rejection_code' => 'setRejectionCode',
         'internal_ticket_number' => 'setInternalTicketNumber',
         'phone_number' => 'setPhoneNumber',
         'resubmit_allowed' => 'setResubmitAllowed',
         'status' => 'setStatus',
+        'decision_source' => 'setDecisionSource',
+        'verification_status' => 'setVerificationStatus',
+        'submission_status' => 'setSubmissionStatus',
         'blocked' => 'setBlocked',
         'blocked_reason' => 'setBlockedReason'
     ];
@@ -223,10 +243,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         'additional_denial_reasons' => 'getAdditionalDenialReasons',
         'decline_reason_description' => 'getDeclineReasonDescription',
         'denial_status_code' => 'getDenialStatusCode',
+        'rejection_code' => 'getRejectionCode',
         'internal_ticket_number' => 'getInternalTicketNumber',
         'phone_number' => 'getPhoneNumber',
         'resubmit_allowed' => 'getResubmitAllowed',
         'status' => 'getStatus',
+        'decision_source' => 'getDecisionSource',
+        'verification_status' => 'getVerificationStatus',
+        'submission_status' => 'getSubmissionStatus',
         'blocked' => 'getBlocked',
         'blocked_reason' => 'getBlockedReason'
     ];
@@ -282,10 +306,14 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
         $this->setIfExists('additional_denial_reasons', $data ?? [], null);
         $this->setIfExists('decline_reason_description', $data ?? [], null);
         $this->setIfExists('denial_status_code', $data ?? [], null);
+        $this->setIfExists('rejection_code', $data ?? [], null);
         $this->setIfExists('internal_ticket_number', $data ?? [], null);
         $this->setIfExists('phone_number', $data ?? [], null);
         $this->setIfExists('resubmit_allowed', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], 'UNVERIFIED');
+        $this->setIfExists('decision_source', $data ?? [], null);
+        $this->setIfExists('verification_status', $data ?? [], null);
+        $this->setIfExists('submission_status', $data ?? [], null);
         $this->setIfExists('blocked', $data ?? [], null);
         $this->setIfExists('blocked_reason', $data ?? [], null);
     }
@@ -448,6 +476,40 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
     }
 
     /**
+     * Gets rejection_code
+     *
+     * @return string|null
+     */
+    public function getRejectionCode(): ?string
+    {
+        return $this->container['rejection_code'];
+    }
+
+    /**
+     * Sets rejection_code
+     *
+     * @param string|null $rejection_code Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+     *
+     * @return $this
+     */
+    public function setRejectionCode(?string $rejection_code): static
+    {
+        if (is_null($rejection_code)) {
+            array_push($this->openAPINullablesSetToNull, 'rejection_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rejection_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rejection_code'] = $rejection_code;
+
+        return $this;
+    }
+
+    /**
      * Gets internal_ticket_number
      *
      * @return string|null
@@ -561,6 +623,108 @@ class VerificationDenialWebhook implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets decision_source
+     *
+     * @return \Bandwidth\Model\DecisionSourceEnum|null
+     */
+    public function getDecisionSource(): ?\Bandwidth\Model\DecisionSourceEnum
+    {
+        return $this->container['decision_source'];
+    }
+
+    /**
+     * Sets decision_source
+     *
+     * @param \Bandwidth\Model\DecisionSourceEnum|null $decision_source decision_source
+     *
+     * @return $this
+     */
+    public function setDecisionSource(?\Bandwidth\Model\DecisionSourceEnum $decision_source): static
+    {
+        if (is_null($decision_source)) {
+            array_push($this->openAPINullablesSetToNull, 'decision_source');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('decision_source', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['decision_source'] = $decision_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets verification_status
+     *
+     * @return \Bandwidth\Model\VerificationStatusEnum|null
+     */
+    public function getVerificationStatus(): ?\Bandwidth\Model\VerificationStatusEnum
+    {
+        return $this->container['verification_status'];
+    }
+
+    /**
+     * Sets verification_status
+     *
+     * @param \Bandwidth\Model\VerificationStatusEnum|null $verification_status verification_status
+     *
+     * @return $this
+     */
+    public function setVerificationStatus(?\Bandwidth\Model\VerificationStatusEnum $verification_status): static
+    {
+        if (is_null($verification_status)) {
+            array_push($this->openAPINullablesSetToNull, 'verification_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verification_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verification_status'] = $verification_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets submission_status
+     *
+     * @return \Bandwidth\Model\SubmissionStatusEnum|null
+     */
+    public function getSubmissionStatus(): ?\Bandwidth\Model\SubmissionStatusEnum
+    {
+        return $this->container['submission_status'];
+    }
+
+    /**
+     * Sets submission_status
+     *
+     * @param \Bandwidth\Model\SubmissionStatusEnum|null $submission_status submission_status
+     *
+     * @return $this
+     */
+    public function setSubmissionStatus(?\Bandwidth\Model\SubmissionStatusEnum $submission_status): static
+    {
+        if (is_null($submission_status)) {
+            array_push($this->openAPINullablesSetToNull, 'submission_status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('submission_status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['submission_status'] = $submission_status;
 
         return $this;
     }

@@ -52,7 +52,8 @@ class AdditionalDenialReasonTest extends TestCase
         self::$instance = new AdditionalDenialReason([
             'status_code' => 1,
             'reason' => 'test_string',
-            'resubmit_allowed' => true
+            'resubmit_allowed' => true,
+            'rejection_code' => 'test_string'
         ]);
     }
 
@@ -89,4 +90,13 @@ class AdditionalDenialReasonTest extends TestCase
     {
         $this->assertIsBool(self::$instance->getResubmitAllowed());
         $this->assertTrue(self::$instance->getResubmitAllowed());
+    }
+
+    /**
+     * Test attribute "rejection_code"
+     */
+    public function testPropertyRejectionCode()
+    {
+        $this->assertIsString(self::$instance->getRejectionCode());
+        $this->assertEquals('test_string', self::$instance->getRejectionCode());
     }}
