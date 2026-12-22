@@ -31,6 +31,7 @@ namespace Bandwidth\Model;
 /**
  * TfvStatusEnum Class Doc Comment
  *
+ * @description The status of the toll-free verification.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be returned starting February 2, 2027.**
  * @package  Bandwidth
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -42,6 +43,8 @@ enum TfvStatusEnum: string
     case UNVERIFIED = 'UNVERIFIED';
 
     case PENDING = 'PENDING';
+
+    case BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS';
 }
 
 

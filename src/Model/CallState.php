@@ -68,6 +68,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => '\Bandwidth\Model\CallDirectionEnum',
         'state' => 'string',
         'stir_shaken' => 'array<string,string>',
+        'requested_attestation_level' => '\Bandwidth\Model\AttestationLevelEnum',
         'identity' => 'string',
         'enqueued_time' => '\DateTime',
         'start_time' => '\DateTime',
@@ -94,6 +95,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => null,
         'state' => null,
         'stir_shaken' => null,
+        'requested_attestation_level' => null,
         'identity' => null,
         'enqueued_time' => 'date-time',
         'start_time' => 'date-time',
@@ -120,6 +122,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => false,
         'state' => false,
         'stir_shaken' => true,
+        'requested_attestation_level' => true,
         'identity' => true,
         'enqueued_time' => true,
         'start_time' => true,
@@ -216,6 +219,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => 'direction',
         'state' => 'state',
         'stir_shaken' => 'stirShaken',
+        'requested_attestation_level' => 'requestedAttestationLevel',
         'identity' => 'identity',
         'enqueued_time' => 'enqueuedTime',
         'start_time' => 'startTime',
@@ -242,6 +246,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => 'setDirection',
         'state' => 'setState',
         'stir_shaken' => 'setStirShaken',
+        'requested_attestation_level' => 'setRequestedAttestationLevel',
         'identity' => 'setIdentity',
         'enqueued_time' => 'setEnqueuedTime',
         'start_time' => 'setStartTime',
@@ -268,6 +273,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         'direction' => 'getDirection',
         'state' => 'getState',
         'stir_shaken' => 'getStirShaken',
+        'requested_attestation_level' => 'getRequestedAttestationLevel',
         'identity' => 'getIdentity',
         'enqueued_time' => 'getEnqueuedTime',
         'start_time' => 'getStartTime',
@@ -335,6 +341,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('direction', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('stir_shaken', $data ?? [], null);
+        $this->setIfExists('requested_attestation_level', $data ?? [], null);
         $this->setIfExists('identity', $data ?? [], null);
         $this->setIfExists('enqueued_time', $data ?? [], null);
         $this->setIfExists('start_time', $data ?? [], null);
@@ -641,6 +648,40 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     /**
+     * Gets requested_attestation_level
+     *
+     * @return \Bandwidth\Model\AttestationLevelEnum|null
+     */
+    public function getRequestedAttestationLevel(): ?\Bandwidth\Model\AttestationLevelEnum
+    {
+        return $this->container['requested_attestation_level'];
+    }
+
+    /**
+     * Sets requested_attestation_level
+     *
+     * @param \Bandwidth\Model\AttestationLevelEnum|null $requested_attestation_level The `requestedAttestationLevel` provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.
+     *
+     * @return $this
+     */
+    public function setRequestedAttestationLevel(?\Bandwidth\Model\AttestationLevelEnum $requested_attestation_level): static
+    {
+        if (is_null($requested_attestation_level)) {
+            array_push($this->openAPINullablesSetToNull, 'requested_attestation_level');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('requested_attestation_level', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['requested_attestation_level'] = $requested_attestation_level;
+
+        return $this;
+    }
+
+    /**
      * Gets identity
      *
      * @return string|null
@@ -653,7 +694,7 @@ class CallState implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets identity
      *
-     * @param string|null $identity The value of the `Identity` header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.
+     * @param string|null $identity The `Identity` header value associated with the call. For inbound calls, this is the value of the `Identity` header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the `identity` value provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any.
      *
      * @return $this
      */

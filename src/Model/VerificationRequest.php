@@ -438,8 +438,8 @@ class VerificationRequest implements ModelInterface, ArrayAccess, JsonSerializab
         if ($this->container['production_message_content'] === null) {
             $invalidProperties[] = "'production_message_content' can't be null";
         }
-        if (!is_null($this->container['production_message_content']) && (mb_strlen($this->container['production_message_content']) > 500)) {
-            $invalidProperties[] = "invalid value for 'production_message_content', the character length must be smaller than or equal to 500.";
+        if (!is_null($this->container['production_message_content']) && (mb_strlen($this->container['production_message_content']) > 1000)) {
+            $invalidProperties[] = "invalid value for 'production_message_content', the character length must be smaller than or equal to 1000.";
         }
 
         if (!is_null($this->container['production_message_content']) && (mb_strlen($this->container['production_message_content']) < 0)) {
@@ -719,8 +719,8 @@ class VerificationRequest implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($production_message_content)) {
             throw new InvalidArgumentException('non-nullable production_message_content cannot be null');
         }
-        if ((mb_strlen($production_message_content) > 500)) {
-            throw new InvalidArgumentException('invalid length for $production_message_content when calling VerificationRequest., must be smaller than or equal to 500.');
+        if ((mb_strlen($production_message_content) > 1000)) {
+            throw new InvalidArgumentException('invalid length for $production_message_content when calling VerificationRequest., must be smaller than or equal to 1000.');
         }
         if ((mb_strlen($production_message_content) < 0)) {
             throw new InvalidArgumentException('invalid length for $production_message_content when calling VerificationRequest., must be bigger than or equal to 0.');
