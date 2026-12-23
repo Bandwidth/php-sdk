@@ -165,6 +165,7 @@ class CallsApiTest extends TestCase
         $this->assertInstanceOf(CallDirectionEnum::class, $data->getDirection());
         $this->assertIsString($data->getState());
         $this->assertIsArray($data->getStirShaken());
+        $this->assertInstanceOf(AttestationLevelEnum::class, $data->getRequestedAttestationLevel());
         $this->assertIsString($data->getIdentity());
         $this->assertInstanceOf(\DateTime::class, $data->getEnqueuedTime());
         $this->assertInstanceOf(\DateTime::class, $data->getStartTime());
@@ -201,6 +202,7 @@ class CallsApiTest extends TestCase
         $this->assertInstanceOf(CallDirectionEnum::class, $data[0]->getDirection());
         $this->assertIsString($data[0]->getState());
         $this->assertIsArray($data[0]->getStirShaken());
+        $this->assertInstanceOf(AttestationLevelEnum::class, $data[0]->getRequestedAttestationLevel());
         $this->assertIsString($data[0]->getIdentity());
         $this->assertInstanceOf(\DateTime::class, $data[0]->getEnqueuedTime());
         $this->assertInstanceOf(\DateTime::class, $data[0]->getStartTime());

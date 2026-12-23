@@ -28,6 +28,7 @@
 
 namespace Bandwidth\Test\Unit\Model;
 
+use Bandwidth\Model\AttestationLevelEnum;
 use Bandwidth\Model\CallDirectionEnum;
 use Bandwidth\Model\CallState;
 
@@ -60,6 +61,7 @@ class CallStateTest extends TestCase
             'direction' => CallDirectionEnum::INBOUND,
             'state' => 'test_string',
             'stir_shaken' => ['key' => 'value'],
+            'requested_attestation_level' => AttestationLevelEnum::A,
             'identity' => 'test_string',
             'enqueued_time' => new \DateTime('2024-01-01T00:00:00+00:00'),
             'start_time' => new \DateTime('2024-01-01T00:00:00+00:00'),
@@ -159,6 +161,15 @@ class CallStateTest extends TestCase
     {
         $this->assertIsArray(self::$instance->getStirShaken());
         $this->assertEquals(['key' => 'value'], self::$instance->getStirShaken());
+    }
+
+    /**
+     * Test attribute "requested_attestation_level"
+     */
+    public function testPropertyRequestedAttestationLevel()
+    {
+        $this->assertInstanceOf(AttestationLevelEnum::class, self::$instance->getRequestedAttestationLevel());
+        $this->assertSame(AttestationLevelEnum::A, self::$instance->getRequestedAttestationLevel());
     }
 
     /**
