@@ -49,7 +49,7 @@ class TfvStatusEnumTest extends TestCase
     public function testTfvStatusEnum()
     {
         $this->assertSame(
-            ['VERIFIED', 'UNVERIFIED', 'PENDING'],
+            ['VERIFIED', 'UNVERIFIED', 'PENDING', 'BW_VETTING_SUCCESS'],
             array_column(TfvStatusEnum::cases(), 'value')
         );
     }

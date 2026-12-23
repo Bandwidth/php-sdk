@@ -31,6 +31,7 @@ namespace Bandwidth\Model;
 /**
  * TfvCallbackStatusEnum Class Doc Comment
  *
+ * @description The status reported by the webhook.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be sent starting February 2, 2027.**
  * @package  Bandwidth
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -40,6 +41,8 @@ enum TfvCallbackStatusEnum: string
     case VERIFIED = 'VERIFIED';
 
     case UNVERIFIED = 'UNVERIFIED';
+
+    case BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS';
 }
 
 
