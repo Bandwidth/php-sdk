@@ -49,7 +49,7 @@ class SubmissionStatusEnumTest extends TestCase
     public function testSubmissionStatusEnum()
     {
         $this->assertSame(
-            ['PENDING', 'APPROVED', 'REJECTED', 'BW_VETTING_SUCCESS'],
+            ['PENDING', 'APPROVED', 'REJECTED', 'BW_VETTING_SUCCESS', 'PARTNER_REVIEW'],
             array_column(SubmissionStatusEnum::cases(), 'value')
         );
     }
